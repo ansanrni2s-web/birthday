@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday 💙</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Comic Neue', system-ui, sans-serif;
+            background: linear-gradient(180deg, #cce7ff, #e6f3ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .slide {
+            display: none;
+            padding: 20px;
+            animation: fade 0.4s ease;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .slide.active { display: block; }
+
+        /* FOTO FIX (ANTI ERROR) */
+        img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 12px auto 16px;
+            display: block;
+            background: #ffffff;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            padding: 0 6px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 999px;
+            background: #4da3ff;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        /* START SCREEN (WAJIB DI HP) */
+        .start {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #cce7ff, #e6f3ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 999;
+        }
+
+        .start button {
+            font-size: 18px;
+            padding: 16px 36px;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- START (ANTI BLOKIR AUDIO HP) -->
+    <div class="start" id="start">
+        <button onclick="startAll()">Tap untuk mulai 🎵</button>
+        <p style="font-size:14px;opacity:.7">(musik akan langsung nyala)</p>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <div class="slide active">
+        <h1>Hai sayang 👋</h1>
+        <p>Aku cuma mau bilang satu hal penting hari ini</p>
+        <button onclick="nextSlide()">Lanjut</button>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <img src="foto1.jpg" alt="foto">
+        <h1>Selamat ulang tahun 🎉</h1>
+        <p>Semoga hari ini terasa hangat dan menyenangkan</p>
+        <button onclick="nextSlide()">Lanjut</button>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <img src="foto2.jpg" alt="foto">
+        <h1>Btw ya, Aarid 😌</h1>
+        <p>
+            Di umur yang baru ini,<br>
+            semoga kamu masih sama kayak yang aku kenal:<br>
+            keras kepala dikit,<br>
+            sok kuat,<br>
+            tapi sebenernya perhatian banget.
+        </p>
+        <button onclick="nextSlide()">Lanjut</button>
+    </div>
+
+    <!-- SLIDE 4 (JAIL) -->
+    <div class="slide">
+        <img src="foto3.jpg" alt="foto">
+        <h1>Jujur aja 😏</h1>
+        <p>
+            Kadang kamu nyebelin,<br>
+            kadang bikin kesel,<br>
+            tapi anehnya…<br>
+            aku tetep milih kamu 🤍<br><br>
+            Yaudah sih ya,
+            mungkin emang sayang.
+        </p>
+        <button onclick="nextSlide()">Lanjut</button>
+    </div>
+
+    <!-- SLIDE 5 (DOA) -->
+    <div class="slide">
+        <img src="foto3.jpg" alt="foto">
+        <h1>Doaku buat kamu 🤍</h1>
+        <p>
+            Semoga langkahmu selalu dimudahkan,<br>
+            hatimu tetap tenang di tengah hal-hal yang melelahkan,<br><br>
+            Semoga hal baik datang satu per satu,<br>
+            rezekimu diluaskan, kesehatan dijaga,<br>
+            dan apa pun yang sedang kamu perjuangkan
+            perlahan menemukan jalannya sendiri.<br><br>
+            Terima kasih sudah bertahan sejauh ini.<br>
+            Aku bangga sama kamu, dengan caraku sendiri.
+        </p>
+        <button onclick="finish()">Selesai</button>
+    </div>
+
+    <!-- AUDIO (PALING AMAN UNTUK HP) -->
+    <audio id="musik" preload="auto">
+        <source src="02_lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let index = 0;
+        const slides = document.querySelectorAll('.slide');
+        const musik = document.getElementById('musik');
+        const start = document.getElementById('start');
+
+        function startAll() {
+            start.style.display = 'none';
+            musik.volume = 1.0;
+            musik.play().then(()=>{
+                console.log('musik jalan');
+            }).catch(err=>{
+                alert('Buka pakai Chrome ya biar musik nyala');
+            });
+        }
+
+        function nextSlide() {
+            slides[index].classList.remove('active');
+            index++;
+            slides[index].classList.add('active');
+        }
+
+        function finish() {}
+    </script>
+
+</body>
+</html>
